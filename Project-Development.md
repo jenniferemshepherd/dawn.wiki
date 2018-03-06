@@ -6,6 +6,7 @@ day 1:
 - MVP decided
 - slack created
 - research into matter.js
+- diagramming in multiple cycles
 - blog started
 
 day 2:
@@ -14,3 +15,6 @@ day 2:
 - Jest took too much time to get running satisfactorily so decided to use jasmine.js for testing
 - brainstorm class structure for our cells
 - experimented with matter.js, creating basic shapes as bodies
+- created basic class structure for implementing matter (cell and simulation)
+- created controller to communicate between classes
+- rendered a shape on the page!
