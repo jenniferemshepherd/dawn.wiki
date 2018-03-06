@@ -1,5 +1,3 @@
-# ideas
-
 general ideas for features/behaviours can be written here by any of us at any time for future reference and to get them out of our heads
 
 ## time
