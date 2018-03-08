@@ -18,3 +18,14 @@ day 2:
 - created basic class structure for implementing matter (cell and simulation)
 - created controller to communicate between classes
 - rendered a shape on the page!
+
+day 3:
+- physics of movement was explored and cells started moving
+- walls were created at the edges of the canvas for the shapes to bounce off
+- gravity got switched off
+
+day 4:
+- agreed structure of the code base
+- got the animator class running
+- created an event controller
+- code extraction
