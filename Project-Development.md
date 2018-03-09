@@ -29,3 +29,4 @@ day 4:
 - got the animator class running
 - created an event controller
 - code extraction
+- installed matter-collision-events plugin and researched collisions
