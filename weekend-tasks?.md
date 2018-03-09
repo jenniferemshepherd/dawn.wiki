@@ -3,3 +3,4 @@
 * CSS
 * presentation
 * blog
+* magic numbers
