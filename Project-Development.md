@@ -30,3 +30,15 @@ day 4:
 - created an event controller
 - code extraction
 - installed matter-collision-events plugin and researched collisions
+
+DAY 5:
+- spiked the cell collisions
+- cell factory now produces cells and adds them to the world
+- anything else??
+
+weekend:
+- merged in the cell movement
+- ensured all tests pass
+- explored growing cells
+- pass in new objects to constructors
+- css for browser - title and background
