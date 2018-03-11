@@ -40,4 +40,4 @@ What other listeners might we want to register?
 
 What about something like `hearCells` to make the cells' sounds? Or `killAgedCells` to remove cells that are too old? 
 
-Even further - what about a collision resolver? When it hears a collision, it decides whether to birth a cell or damage one of the cells? It could fire the corresponding event, the listeners for which could be `birthCell` and `battleCells`, which we'll also have registered?
+Even further - what about a `ResolveCollision` listener? When it hears a collision `'collisionStart'`, it decides whether to birth a cell or damage one of the cells? Then it could fire a custom event e.g. `'cellsReproduce'` or `'cellsFight'` to the engine. We can register listeners for these events like `birthCell` (above) and `battleCells`.
