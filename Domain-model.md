@@ -6,17 +6,13 @@ Thoughts are below - but I just want to clarify I'd really welcome feedback/disc
 
 There's quite a lot to digest so it might not make any sense at all - it took a while to write. 
 
-- the `CellFactory` module is currently acting as both a _listener_ and a _factory_. Perhaps we could extract its _listener_ responsibilities to a new module, called something like `CollisionOccurred`, which 'does stuff' with the event object. This could have a method `CollisionOccurred.action(event)` which does the following:
+- the `CellFactory` module is currently acting as both a _listener_ and a _factory_. Perhaps we could extract its _listener_ responsibilities to a new module, called something like `CellBirth`, which 'does stuff' with the event object. This could have a method `CellBirth.action(event)` which does the following:
     - if one of the colliders is a boundary, do nothing; otherwise
     - find out which cells collided from the `event` object; and
     - call `cellFactory.create(parent1, parent2)` with those two cells.
 
-- in a similar vein, the `Grow`, `Animator` and WIP `Age` modules are also all acting as both _listeners_ and _doers_. If we extracted their _listener_ responsibilities to a **single** new module, this could be named something like `EngineUpdated`. Then this could have a method `EngineUpdated.action(event)`, which:
-    - calls `animator.animate()` to apply forces to all of the cells;
-    - calls `ager.age()` to age all of the cells; 
-    - calls `grower.grow()` to grow all of the cells; and
-    - anything else we might want to do after every update of the game's engine!
-
+- on the other hand, the `Animator`, `Grow`, and WIP `Age` modules really _only_ are listeners. They are performing a simple task for an event. I'd suggest we rename these to `AnimateCells`, `GrowCells` and `AgeCells` to match `CellBirth` and wang them into the proposed 'listeners' directory to help us understand these concerns mentally.
+    
 If we were to adopt a structure like the above, `dawn.js` would then look something like this:
 
 ```javascript
@@ -24,21 +20,24 @@ If we were to adopt a structure like the above, `dawn.js` would then look someth
 
 // instantiate our core objects
 var cellRepository = new CellRepository();
-var animator = new Animator(cellRepository);
-var grower = new Grower(cellRepository);
-var ager = new Ager(cellRepository);
 var cellFactory = new CellFactory(cellRepository, simulation);
 
-// instantiate our listeners 
-var engineUpdated = new EngineUpdated(animator, grower, ager);
-var collisionOccurred = new CollisionOccurred(cellRepository, cellFactory);
+// instantiate our listeners
+var birthCell = new BirthCell(cellFactory);
+var animateCells = new AnimateCells(cellRepository);
+var growCells = new GrowCells(cellRepository);
+var ageCells = new AgeCells(cellRepository);
 
 // register our listeners 
-eventController.register('afterUpdate', engineUpdated);
-eventController.register('collisionStart', collisionOccurred); 
+eventController.register('collisionStart', birthCell); 
+eventController.register('afterUpdate', animateCells);
+eventController.register('afterUpdate', growCells);
+eventController.register('afterUpdate', ageCells);
 
 // rest of the code to setup and start the simulation here
 ```
-Just to clarify, I'm not suggesting we do this for the purpose of 'shortening' `dawn.js`. More because I wonder whether some day we might want to register even more listeners, or carry out even more actions when an event is heard? 
+What other listeners might we want to register?
 
-What about something like `sounder.makeSound()` to make sounds when cells collide? Or `cellBattler.fight()` to damage cells' health/lifespan? Or `cellReaper.kill()` to remove aged or beaten cells? This level of abstraction could make that sort of thing easier to code, test and maintain.
+What about something like `hearCells` to make the cells' sounds? Or `killAgedCells` to remove cells that are too old? 
+
+Even further - what about a collision resolver? When it hears a collision, it decides whether to birth a cell or damage one of the cells? It could fire the corresponding event, the listeners for which could be `birthCell` and `battleCells`?
