@@ -1,4 +1,4 @@
-A page for keeping the discussion going re our class structure.
+A page for keeping the discussion going re our class structure with respect to our listeners.
 
 I (Roland (big surprise!)) have some thoughts on how we could further improve our class' adherence to SOLID. I'm aware that my drive to do this has probably been excessive at times so I haven't added this as an issue so as not to alarm everyone. I should add that I love our code as it is, and this is really the obnoxious perfectionist in me always trying to push through to another level, even when it might be really stressful or unpleasant. I love stressful or unpleasant.  
 
@@ -6,7 +6,7 @@ Thoughts are below - but I just want to clarify I'd really welcome feedback/disc
 
 There's quite a lot to digest so it might not make any sense at all - it took a while to write. 
 
-- the `CellFactory` module is currently acting as both a _listener_ and a _factory_. Perhaps we could extract its _listener_ responsibilities to a new module, called something like `CellBirth`, which 'does stuff' with the event object. This could have a method `CellBirth.action(event)` which does the following:
+- the `CellFactory` module is currently acting as both a _listener_ and a _factory_. Perhaps we could extract its _listener_ responsibilities to a new module, called something like `CellBirth`, which has a method `CellBirth.action(event)` doing the following:
     - if one of the colliders is a boundary, do nothing; otherwise
     - find out which cells collided from the `event` object; and
     - call `cellFactory.create(parent1, parent2)` with those two cells.
@@ -40,4 +40,4 @@ What other listeners might we want to register?
 
 What about something like `hearCells` to make the cells' sounds? Or `killAgedCells` to remove cells that are too old? 
 
-Even further - what about a `ResolveCollision` listener? When it hears a collision `'collisionStart'`, it decides whether to birth a cell or damage one of the cells? Then it could fire a custom event e.g. `'cellsReproduce'` or `'cellsFight'` to the engine. We can register listeners for these events like `birthCell` (above) and `battleCells`.
+Even further - what about a `ResolveCollision` listener? When it hears a collision `'collisionStart'`, it decides whether to birth a cell or damage one of the cells? Then it could fire a [custom event](https://developer.mozilla.org/en-US/docs/Web/API/CustomEvent/CustomEvent) e.g. `'cellsReproduce'` or `'cellsFight'` to the engine. We can register listeners for these events like `birthCell` (above) and `battleCells`.
