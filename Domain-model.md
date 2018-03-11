@@ -11,7 +11,7 @@ There's quite a lot to digest so it might not make any sense at all - it took a 
     - find out which cells collided from the `event` object; and
     - call `cellFactory.create(parent1, parent2)` with those two cells.
 
-- on the other hand, the `Animator`, `Grow`, and WIP `Age` modules really _only_ are listeners. They are performing a simple task for an event. I'd suggest we rename these to `AnimateCells`, `GrowCells` and `AgeCells` to match `CellBirth` and wang them into the proposed 'listeners' directory to help us understand these concerns mentally.
+- on the other hand, the `Animator`, `Grow`, and WIP `Age` modules really _only_ are _listeners_. They are performing a simple task for an event. I'd suggest we simply rename these to `AnimateCells`, `GrowCells` and `AgeCells` to match `CellBirth` and wang them into the proposed '[listeners](https://github.com/jenniferemshepherd/dawn/wiki/Folder-structure)' directory to help us understand these concerns mentally.
     
 If we were to adopt a structure like the above, `dawn.js` would then look something like this:
 
@@ -40,4 +40,4 @@ What other listeners might we want to register?
 
 What about something like `hearCells` to make the cells' sounds? Or `killAgedCells` to remove cells that are too old? 
 
-Even further - what about a collision resolver? When it hears a collision, it decides whether to birth a cell or damage one of the cells? It could fire the corresponding event, the listeners for which could be `birthCell` and `battleCells`?
+Even further - what about a collision resolver? When it hears a collision, it decides whether to birth a cell or damage one of the cells? It could fire the corresponding event, the listeners for which could be `birthCell` and `battleCells`, which we'll also have registered?
