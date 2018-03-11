@@ -1,5 +1,17 @@
 Welcome to the dawn wiki!
 
-# ideas
+# Domain model
+
+# ECMA Script 6
+
+# Folder Structure
+
+# ideas incl. for cells
+
+# presentation thoughts
 
 # project development
+
+# weekend tasks
+
+
