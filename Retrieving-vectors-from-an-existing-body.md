@@ -2,21 +2,21 @@
 
 I've just tried tons of different ways to retrieve the vectors that make up a `fromVertices` body once it has been created. The goal is to find a way for offspring to inherit some combination of the parents' vectors.
 
-None of them work. I'm using this page to keep track of my efforts to crack this.
+None of them work in an extremely straightforward fashion. I'm using this page to keep track of my efforts to crack this.
 
-The key to this not working is that bodies are created *at* their current location using the vectors/vertices supplied. Once they are created, the vectors/vertices data is lost as soon as it moves.  
+The key to this not working easily is that bodies are created *at* their current location using the vectors/vertices supplied. Once they are created, the original vectors/vertices data is lost as soon as it moves. It'll either be a matter of storing this information somewhere else too, or manipulating the data we can retrieve to get the vectors that define the shape. 
 
 ```
 body.axes    Vector[]
 An array of unique axis vectors (edge normals) used for collision detection. These are automatically calculated from the given convex hull (vertices array) in Body.create. They are constantly updated by Body.update during the simulation.
 ```
-This only returns vectors that are normal to the edges of a body. These change as the body moves and do *not* dictate the bodies' vectors. Tested, won't work.
+This only returns vectors that are normal to the edges of a body. These change as the body moves and do *not* dictate the bodies' original construction vectors. It's possible we can de-normalise these and calculate vertices from these points, agnostic of the origin, but I would need to sit and think about how. 
 
 ```
 body.bounds    Bounds
 A Bounds object that defines the AABB region for the body. It is automatically calculated from the given convex hull (vertices array) in Body.create and constantly updated by Body.update during simulation.
 ```
-This only returns a Bounds object used to resolve collisions for the body in *that* frame. This constantly changese and does *not* dictate the bodies' vectors. Tested, won't work.
+This only returns a Bounds object used to resolve collisions for the body in *that* frame. This constantly changes and does *not* dictate the bodies' original construction vectors. It's possible we can use this to calculate vertices, but I would need to sit and think about how. I'm not sure how Matter's Bound object works. 
 
 ```
 body.parts    Body[]
