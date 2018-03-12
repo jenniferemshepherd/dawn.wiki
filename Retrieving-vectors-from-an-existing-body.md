@@ -1,0 +1,29 @@
+# problem
+
+I've just tried tons of different ways to retrieve the vectors that make up a `fromVertices` body once it has been created. The goal is to find a way for offspring to inherit some combination of the parents' vectors.
+
+None of them work. I'm using this page to keep track of my efforts to crack this.
+
+The key to this not working is that bodies are created *at* their current location using the vectors/vertices supplied. Once they are created, the vectors/vertices data is lost as soon as it moves.  
+
+```
+body.axes    Vector[]
+An array of unique axis vectors (edge normals) used for collision detection. These are automatically calculated from the given convex hull (vertices array) in Body.create. They are constantly updated by Body.update during the simulation.
+```
+This only returns vectors that are normal to the edges of a body. These change as the body moves and do *not* dictate the bodies' vectors. Tested, won't work.
+
+```
+body.bounds    Bounds
+A Bounds object that defines the AABB region for the body. It is automatically calculated from the given convex hull (vertices array) in Body.create and constantly updated by Body.update during simulation.
+```
+This only returns a Bounds object used to resolve collisions for the body in *that* frame. This constantly changese and does *not* dictate the bodies' vectors. Tested, won't work.
+
+```
+body.parts    Body[]
+An array of bodies that make up this body. The first body in the array must always be a self reference to the current body instance. All bodies in the parts array together form a single rigid compound body. Parts are allowed to overlap, have gaps or holes or even form concave bodies. Parts themselves should never be added to a World, only the parent body should be. Use Body.setParts when setting parts to ensure correct updates of all properties.
+```
+I really thought this would work but actually it's for returning the bodies that make up a body. Unless we drastically change our approach, and define cells using sub-bodies, then inherit from those sub-bodies, this won't work.
+
+# solution
+
+I think the best way to do this would be to manually store the vertices/vectors as a property of the `Cell` when creating a cell, in addition to passing the vertcies/vectors to the `Matter.Bodies.fromVertices(x, y, [[vector]], [options], [flagInternal=false], [removeCollinear=0.01], [minimumArea=10])` method.
