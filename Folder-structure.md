@@ -10,14 +10,19 @@ I think something like the below could be good. It might help everyone organise 
 dawn
 ├── models
 │    ├── cell.js
-│    └── gait.js
+│    ├── gait.js
+│    └── age.js
 ├── controllers
 │    ├── event-controller.js
 │    └── simulation.js
+├── factories
+│    └── cell-factory.js
 ├── listeners
-│    ├── cell-factory.js
-│    ├── animator.js
-│    └── grow.js
+│    ├── birth-cell.js
+│    ├── animate-cells.js
+│    ├── age-cells.js
+│    ├── reap-cells.js
+│    └── grow-cells.js
 ├── repositories
 │    └── cell-repository.js
 ├── decorators
