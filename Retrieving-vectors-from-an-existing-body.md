@@ -1,3 +1,5 @@
+EDIT: Actually, ignore everything below. I've just gone back and noticed there's a [body.vertices property](http://brm.io/matter-js/docs/classes/Body.html#property_vertices) which should be able to give us what we need. Untested as of yet.
+
 # problem
 
 I've just tried tons of different ways to retrieve the vectors that make up a `fromVertices` body once it has been created. The goal is to find a way for offspring to inherit some combination of the parents' vectors.
