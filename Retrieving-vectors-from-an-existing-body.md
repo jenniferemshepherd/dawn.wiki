@@ -26,4 +26,6 @@ I really thought this would work but actually it's for returning the bodies that
 
 # solution
 
-I think the best way to do this would be to manually store the vertices/vectors as a property of the `Cell` when creating a cell, in addition to passing the vertcies/vectors to the `Matter.Bodies.fromVertices(x, y, [[vector]], [options], [flagInternal=false], [removeCollinear=0.01], [minimumArea=10])` method.
+I think the best way to do this would be to manually store the vertices/vectors as a property of the `Cell` at the same time as creating a cell, in addition to passing the vertcies/vectors to the `Matter.Bodies.fromVertices(x, y, [[vector]], [options], [flagInternal=false], [removeCollinear=0.01], [minimumArea=10])` method. This is clumsy, and I can't really guarantee we'll be able to do it, but I'm up for trying. 
+
+Once we're happy we've got the vectors stored in the cell, we can look at ways to combine two parents' bodies when creating offspring (ew). We run the risk of getting into some [pretty complex geometry](https://stackoverflow.com/questions/2667748/how-do-i-combine-complex-polygons) here so I suggest we proceed with caution.
